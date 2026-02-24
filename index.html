@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Арген Абдымомунов | Вместе к лучшему будущему</title>
+    <style>
+        /* Обнуление и базовые стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Навигация */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1e3c72;
+            text-decoration: none;
+            flex-direction: row;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1e3c72;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b6b;
+        }
+
+        /* Основные секции */
+        section {
+            padding: 100px 2rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Главная секция (Hero) */
+        .hero {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .slogan {
+            font-size: 2rem;
+            font-style: italic;
+            margin: 2rem 0;
+            color: #ffd700;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: #ff6b6b;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(255,107,107,0.4);
+        }
+
+        /* Секция биографии */
+        .bio {
+            background: #f9f9f9;
+        }
+
+        .bio-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .bio-image {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .bio-content h2 {
+            font-size: 2.5rem;
+            color: #1e3c72;
+            margin-bottom: 1.5rem;
+        }
+
+        .bio-content p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Секция программы */
+        .program {
+            background: white;
+        }
+
+        .program h2 {
+            font-size: 2.5rem;
+            color: #1e3c72;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .program-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .program-card h3 {
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .program-card ul {
+            list-style: none;
+        }
+
+        .program-card li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .program-card li:before {
+            content: "✓";
+            color: #4CAF50;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Секция событий */
+        .events {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .events h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .event-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s;
+        }
+
+        .event-card:hover {
+            transform: scale(1.05);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .event-date {
+            color: #ffd700;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-location {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Секция поддержки */
+        .support {
+            background: #f9f9f9;
+            text-align: center;
+        }
+
+        .support h2 {
+            font-size: 2.5rem;
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+
+        .support-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .support-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .support-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .support-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .support-card h3 {
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+        }
+
+        .volunteer-btn, .donate-btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            margin-top: 1rem;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .volunteer-btn {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .donate-btn {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .volunteer-btn:hover, .donate-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Подвал */
+        footer {
+            background: #1e3c72;
+            color: white;
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #ffd700;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #ffd700;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+                color: white;
+        }
+
+        .social-icon:hover {
+            background: #ff6b6b;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .slogan {
+                font-size: 1.5rem;
+            }
+
+            .bio-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .bio-image {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            section {
+                padding: 80px 1rem;
+            }
+
+            h2 {
+                font-size: 2rem !important;
+            }
+        }
+
+        /* Мобильное меню (упрощенное) */
+        @media (max-width: 480px) {
+            .program-grid, .events-grid, .support-options {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .cta-button {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<header><a href="logo.jpg" class="logo">
+    <img src="logo.jpg" alt="Жаны Доор 2026" width="50" height="50">
+</a>
+ </header>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="nav-container">
+
+            <ul class="nav-links">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#bio">Биография</a></li>
+                <li><a href="#program">Программа</a></li>
+                <li><a href="#events">События</a></li>
+                <li><a href="#support">Поддержать</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Главная секция -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>Арген Абдымомунов
+            </h1>
+            <p>Кандидат в президенты</p>
+            <div class="slogan">"Вместе мы сможем больше!"</div>
+            <a href="#program" class="cta-button">Узнать программу</a>
+        </div>
+    </section>
+
+    <!-- Биография -->
+    <section id="bio" class="bio">
+        <div class="container">
+            <div class="bio-grid">
+                <img src="argen.jpg" alt="argen.jpg" class="bio-image">
+                <div class="bio-content">
+                    <h2>Биография</h2>
+                    <p>Арген Абдымомунов родился в Бишкеке в 2010 году. С раннего возраста он проявлял интерес к общественной жизни, развитию своей страны и социальной справедливости. Получил юридическое образование в Юридической академии при Генеральной прокуратуре Кыргызской Республики, где активно участвовал в студенческих инициативах и проектах, направленных на улучшение правовой культуры и защиты гражданских прав.</p>
+                    <p>После окончания академии Арген Абдымомунов посвятил себя работе в государственных и общественных структурах, а также в [бизнесе, социальной сфере, образовании], где приобрел ценный опыт управления, стратегического планирования и эффективного взаимодействия с людьми разных регионов страны. Благодаря этому опыту он хорошо понимает потребности кыргызстанцев и вызовы, с которыми сталкивается государство.</p>
+                    <p>На протяжении своей карьеры Арген Абдымомунов реализовал проекты, направленные на развитие экономики, повышение качества образования, здравоохранение и поддержку сельских сообществ, что принесло реальные изменения для местных жителей.</p>
+                    <p>Сегодня Арген Абдымомунов выдвигает свою кандидатуру в президенты Кыргызской Республики с целью объединить страну, укрепить государственные институты и обеспечить прозрачное, справедливое и устойчивое развитие экономики и социальной сферы. Главная цель кандидата — сделать жизнь каждого гражданина Кыргызстана безопасной, стабильной и перспективной</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Программа -->
+    <section id="program" class="program">
+        <div class="container">
+            <h2>Программа действий</h2>
+            <div class="program-grid">
+                <div class="program-card">
+                    <h3>Экономика</h3>
+                    <ul>
+                        <li>Снижение налогов для малого бизнеса</li>
+                        <li>Поддержка отечественного производителя</li>
+                        <li>Создание 100 тыс новых рабочих мест</li>
+                        <li>Развитие инфраструктуры</li>
+                    </ul>
+                </div>
+                <div class="program-card">
+                    <h3>Социальная сфера</h3>
+                    <ul>
+                        <li>Повышение пенсий и пособий</li>
+                        <li>Доступная медицина для всех</li>
+                        <li>Строительство новых школ</li>
+                        <li>Льготная ипотека для молодых семей</li>
+                    </ul>
+                </div>
+                <div class="program-card">
+                    <h3>Образование</h3>
+                    <ul>
+                        <li>Увеличение бюджетных мест в вузах</li>
+                        <li>Поддержка учителей</li>
+                        <li>Современное оборудование в школы</li>
+                        <li>Бесплатные кружки и секции</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+   
+    <!-- Поддержка -->
+    <section id="support" class="support">
+        <div class="container">
+            <h2>Поддержите кампанию</h2>
+            <p class="support-subtitle">Каждый голос и помощь важны! Выберите способ участия:</p>
+            <div class="support-options">
+                <div class="support-card">
+                    <h3>Стать волонтером</h3>
+                    <p>Помогите в распространении информации и организации мероприятий</p>
+                    <a href="#" class="volunteer-btn">Заполнить анкету</a>
+                </div>
+                <div class="support-card">
+                    <h3>Сделать пожертвование</h3>
+                    <p>Поддержите кампанию финансово для проведения агитации</p>
+                    <a href="#" class="donate-btn">Пожертвовать</a>
+                </div>
+                <div class="support-card">
+                    <h3>Агитация</h3>
+                    <p>Расскажите друзьям и знакомым о нашем кандидате</p>
+                    <a href="#" class="volunteer-btn">Материалы для агитации</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Арген Абдымомунов</h3>
+                <p>Официальный сайт кандидата в президенты</p>
+                <p>Лицензия избирательной комиссии №123456</p>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <a href="mailto:info@argen2024.ru">info@argen2026.ru</a>
+                <a href="tel:+74951234567">+996 (508)-193-172
+                </a>
+                <p>Бишкек  Ул. Раззакова, 51</p>
+            </div>
+            <div class="footer-section">
+                <h3>Социальные сети</h3>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/argen2026" class="social-icon">Inst</a>
+                    <a href="https://www.facebook.com/argen2026" class="social-icon">FB</a>
+                    <a href="https://www.twitter.com/argen2026" class="social-icon">TW</a>
+
+
+
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Арген Абдымомунов. Все права защищены.</p>
+        </div>
+    </footer>
+    <!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Представители | Азирет Кубанов и Санжар Орозакунов</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Заголовок страницы */
+        .page-header {
+            text-align: center;
+            color: white;
+            padding: 3rem 0;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .page-header p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Сетка представителей */
+        .representatives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        /* Карточка представителя */
+        .rep-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .rep-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+
+        /* Шапка карточки с градиентом */
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .card-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-header .position {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+        }
+
+        /* Фото представителя */
+        .rep-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid white;
+            margin: -75px auto 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .rep-photo span {
+            font-size: 3rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Информация о представителе */
+        .rep-info {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .rep-info .region {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .rep-contact {
+            margin: 1.5rem 0;
+            text-align: left;
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            border-radius: 10px;
+            transition: background 0.3s;
+        }
+
+        .contact-item:hover {
+            background: white;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .contact-details {
+            flex: 1;
+        }
+
+        .contact-details .label {
+            font-size: 0.85rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-details .value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Кнопки действий */
+        .rep-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .action-btn {
+            padding: 0.8rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e9ecef;
+            color: #495057;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Региональные офисы */
+        .offices-section {
+            margin-top: 5rem;
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+        }
+
+        .offices-section h3 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .offices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .office-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .office-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .office-card h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .office-card p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .office-phone {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: #e9ecef;
+            border-radius: 50px;
+            text-decoration: none;
+            color: #495057;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .office-phone:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        /* Секция связи */
+        .contact-section {
+            margin-top: 3rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 30px;
+            padding: 3rem;
+            color: white;
+            text-align: center;
+        }
+
+        .contact-section h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-buttons .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-white {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-outline {
+            border: 2px solid white;
+            color: white;
+        }
+
+        .contact-buttons .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Футер */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: white;
+            opacity: 0.9;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .representatives-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .offices-section, .contact-section {
+                padding: 2rem 1.5rem;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Заголовок -->
+        <div class="page-header">
+            <h1>Наши представители</h1>
+            <p>Команда Азирета Кубанова и Санжара Орозакунова — ваши надежные представители в каждом регионе</p>
+        </div>
+
+        <!-- Сетка представителей -->
+        <div class="representatives-grid">
+            <!-- Представитель 1: Азирет Кубанов (региональный) -->
+            <div class="rep-card">
+                <div class="card-header">
+                    <h2>Азирет Кубанов</h2>
+                    <span class="position">Региональный представитель</span>
+                </div>
+                <div class="rep-photo">
+                    <span>АК</span>
+                </div>
+                <div class="rep-info">
+                    <span class="region">📍 Чуйская область</span>
+                    
+                    <div class="rep-contact">
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div class="contact-details">
+                                <div class="label">Телефон</div>
+                                <div class="value">+996 505 103-406</div>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">✉️</div>
+                            <div class="contact-details">
+                                <div class="label">Email</div>
+                                <div class="value">a.kubanov@campaign.kg</div>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div class="contact-details">
+                                <div class="label">Офис</div>
+                                <div class="value">г. Бишкек, ул. Московская 150</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rep-actions">
+                        <a href="tel:+996555123456" class="action-btn btn-primary">Позвонить</a>
+                        <a href="#" class="action-btn btn-secondary">Написать</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Представитель 2: Санжар Орозакунов (региональный) -->
+            <div class="rep-card">
+                <div class="card-header">
+                    <h2>Санжар Орозакунов</h2>
+                    <span class="position">Региональный представитель</span>
+                </div>
+                <div class="rep-photo">
+                    <span>СО</span>
+                </div>
+                <div class="rep-info">
+                    <span class="region">📍 Ошская область</span>
+                    
+                    <div class="rep-contact">
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div class="contact-details">
+                                <div class="label">Телефон</div>
+                                <div class="value">+996 707 937-624</div>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">✉️</div>
+                            <div class="contact-details">
+                                <div class="label">Email</div>
+                                <div class="value">s.orozakunov@campaign.kg</div>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div class="contact-details">
+                                <div class="label">Офис</div>
+                                <div class="value">г. Ош, ул. Ленина 45</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rep-actions">
+                        <a href="tel:+996777987654" class="action-btn btn-primary">Позвонить</a>
+                        <a href="#" class="action-btn btn-secondary">Написать</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Представитель 3: Азирек Кубанов (молодежный) -->
+            <div class="rep-card">
+                <div class="card-header">
+                    <h2>Азирет Кубанов</h2>
+                    <span class="position">Молодежный представитель</span>
+                </div>
+                <div class="rep-photo">
+                    <span>АК</span>
+                </div>
+                <div class="rep-info">
+                    <span class="region">📍 Молодежное крыло</span>
+                    
+                    <div class="rep-contact">
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div class="contact-details">
+                                <div class="label">Телефон</div>
+                                <div class="value">+996 708 546-708</div>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">✉️</div>
+                            <div class="contact-details">
+                                <div class="label">Email</div>
+                                <div class="value">youth.kubanov@campaign.kg</div>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📱</div>
+                            <div class="contact-details">
+                                <div class="label">Соцсети</div>
+                                <div class="value">@kubanov_youth</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rep-actions">
+                        <a href="tel:+996700456789" class="action-btn btn-primary">Позвонить</a>
+                        <a href="#" class="action-btn btn-secondary">Telegram</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Представитель 4: Санжар Орозакунов (медийный) -->
+            <div class="rep-card">
+                <div class="card-header">
+                    <h2>Санжар Орозакунов</h2>
+                    <span class="position">Пресс-секретарь</span>
+                </div>
+                <div class="rep-photo">
+                    <span>СО</span>
+                </div>
+                <div class="rep-info">
+                    <span class="region">📍 Медиа-центр</span>
+                    
+                    <div class="rep-contact">
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div class="contact-details">
+                                <div class="label">Телефон</div>
+                                <div class="value">+996 505 496-390</div>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">✉️</div>
+                            <div class="contact-details">
+                                <div class="label">Email</div>
+                                <div class="value">press.orozakunov@campaign.kg</div>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📱</div>
+                            <div class="contact-details">
+                                <div class="label">Для СМИ</div>
+                                <div class="value">media@campaign.kg</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rep-actions">
+                        <a href="tel:+996555789123" class="action-btn btn-primary">Позвонить</a>
+                        <a href="#" class="action-btn btn-secondary">Пресс-кит</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Региональные офисы -->
+        <div class="offices-section">
+            <h3>Региональные представительства</h3>
+            <div class="offices-grid">
+                <div class="office-card">
+                    <h4>Бишкек</h4>
+                    <p>ул. Московская 150, офис 305</p>
+                    <a href="tel:+996312456789" class="office-phone">+996 505 467-987</a>
+                </div>
+                <div class="office-card">
+                    <h4>Ош</h4>
+                    <p>ул. Ленина 45, каб. 12</p>
+                    <a href="tel:+996322123456" class="office-phone">+996 708 474-274</a>
+                </div>
+                <div class="office-card">
+                    <h4>Джалал-Абад</h4>
+                    <p>ул. Токтогула 78</p>
+                    <a href="tel:+996374789012" class="office-phone">+996 708 278-104</a>
+                </div>
+                <div class="office-card">
+                    <h4>Каракол</h4>
+                    <p>ул. Абдрахманова 23</p>
+                    <a href="tel:+996392345678" class="office-phone">+996 503 176-378</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Контактная секция -->
+        <div class="contact-section">
+            <h3>Свяжитесь с нами</h3>
+            <p>Если у вас есть вопросы или предложения — наши представители всегда на связи</p>
+            <div class="contact-buttons">
+                <a href="tel:+996555000000" class="btn btn-white">
+                    <span>📞</span> Горячая линия
+                </a>
+                <a href="#" class="btn btn-outline">
+                    <span>✉️</span> Написать всем
+                </a>
+                <a href="#" class="btn btn-outline">
+                    <span>📱</span> Telegram-чат
+                </a>
+            </div>
+        </div>
+
+        <!-- Футер -->
+        <footer>
+            <p>© 2026 Команда Азирета Кубанова и Санжара Орозакунова | Все представители работают для вас</p>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem;">Официальный сайт представителей кандидатов</p>
+        </footer>
+    </div>
+</body>
+</html>
+
+    <!-- Плавная прокрутка -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
